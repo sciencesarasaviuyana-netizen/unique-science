@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Human Circulatory System | Grade 10 Science</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson:#C0182C;--deep-red:#8B0000;--blood-dark:#3D0000;
+    --ivory:#FDF6EC;--warm-white:#FFF9F5;--gold:#D4A847;--light-gold:#F5E6B8;
+    --mid-gray:#8A7F7A;--text-dark:#1A0A0A;--card-bg:#FFFAF7;
+    --correct:#2D7A4F;--wrong:#B52020;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Source Sans 3',sans-serif;background:var(--ivory);color:var(--text-dark);overflow-x:hidden}
+  .hero{background:linear-gradient(135deg,var(--blood-dark) 0%,var(--deep-red) 50%,var(--crimson) 100%);color:white;padding:60px 40px 80px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'❤';position:absolute;font-size:400px;opacity:0.04;top:-80px;right:-60px;animation:heartbeat 2s ease-in-out infinite}
+  @keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.07)}28%{transform:scale(1)}42%{transform:scale(1.04)}56%{transform:scale(1)}}
+  .hero-badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 16px;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(32px,6vw,64px);font-weight:900;line-height:1.1;margin-bottom:16px;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+  .hero p{font-size:17px;opacity:.85;max-width:560px;margin:0 auto 30px;line-height:1.7}
+  .hero-stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+  .hero-stat{text-align:center}
+  .hero-stat span{display:block;font-family:'Playfair Display',serif;font-size:28px;font-weight:700}
+  .hero-stat small{font-size:12px;opacity:.7;text-transform:uppercase;letter-spacing:1px}
+  .nav-wrap{background:white;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(139,0,0,.1);border-bottom:3px solid var(--crimson)}
+  .nav-tabs{display:flex;overflow-x:auto;max-width:1000px;margin:0 auto;scrollbar-width:none}
+  .nav-tabs::-webkit-scrollbar{display:none}
+  .nav-tab{flex-shrink:0;padding:14px 22px;border:none;background:none;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:600;color:var(--mid-gray);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px;transition:all .25s;white-space:nowrap}
+  .nav-tab:hover{color:var(--crimson)}
+  .nav-tab.active{color:var(--crimson);border-bottom-color:var(--crimson)}
+  .main{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+  .section{display:none;animation:fadeIn .35s ease}
+  .section.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .section-header{display:flex;align-items:center;gap:16px;margin-bottom:32px;padding-bottom:16px;border-bottom:2px solid var(--light-gold)}
+  .section-num{background:var(--crimson);color:white;font-family:'Playfair Display',serif;font-size:22px;font-weight:700;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .section-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--deep-red)}
+  .section-subtitle{font-size:14px;color:var(--mid-gray);margin-top:3px}
+  .info-card{background:var(--card-bg);border:1px solid #EEE3D8;border-left:4px solid var(--crimson);border-radius:0 10px 10px 0;padding:20px 24px;margin-bottom:20px;line-height:1.75;font-size:15.5px}
+  .info-card h3{font-family:'Playfair Display',serif;font-size:17px;color:var(--deep-red);margin-bottom:10px}
+  .info-card ul{padding-left:20px}
+  .info-card li{margin-bottom:6px}
+  .info-card strong{color:var(--deep-red)}
+  .key-fact{background:linear-gradient(135deg,#FFF0F0,#FFE4E4);border:1px solid #FFBFBF;border-radius:10px;padding:14px 20px;margin-bottom:16px;font-size:15px;display:flex;gap:10px;align-items:flex-start}
+  .key-fact::before{content:'🔬';font-size:18px;flex-shrink:0;margin-top:1px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+  @media(max-width:580px){.two-col{grid-template-columns:1fr}}
+  .mini-card{background:white;border:1px solid #EEE3D8;border-radius:10px;padding:16px}
+  .mini-card h4{font-family:'Playfair Display',serif;font-size:15px;color:var(--deep-red);margin-bottom:8px}
+  .mini-card p,.mini-card li{font-size:14px;line-height:1.65}
+  .mini-card ul{padding-left:16px}
+  .diagram-box{background:white;border:2px solid var(--light-gold);border-radius:14px;padding:24px;text-align:center;margin-bottom:24px}
+  .diagram-box p{font-size:13px;color:var(--mid-gray);margin-top:10px;font-style:italic}
+  .data-table{width:100%;border-collapse:collapse;margin-bottom:24px;font-size:14.5px}
+  .data-table th{background:var(--deep-red);color:white;padding:11px 14px;text-align:left;font-weight:600}
+  .data-table td{padding:10px 14px;border-bottom:1px solid #EEE3D8}
+  .data-table tr:nth-child(even) td{background:#FDF4ED}
+  .data-table tr:hover td{background:#FFE8E8}
+  .quiz-header{background:linear-gradient(135deg,var(--deep-red),var(--crimson));color:white;padding:20px 24px;border-radius:12px 12px 0 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .quiz-header h3{font-family:'Playfair Display',serif;font-size:19px}
+  .quiz-score-badge{background:rgba(255,255,255,.2);border-radius:20px;padding:4px 14px;font-size:13px;font-weight:600}
+  .quiz-container{background:white;border:1px solid #EEE3D8;border-top:none;border-radius:0 0 12px 12px;padding:28px 24px;margin-bottom:32px}
+  .question-block{margin-bottom:28px}
+  .question-block:last-of-type{margin-bottom:0}
+  .question-text{font-weight:600;font-size:15.5px;margin-bottom:12px;line-height:1.5;color:var(--text-dark)}
+  .q-num{color:var(--crimson);font-family:'Playfair Display',serif}
+  .options{display:flex;flex-direction:column;gap:8px}
+  .option-btn{background:#FAFAFA;border:1.5px solid #DDD;border-radius:8px;padding:10px 16px;text-align:left;font-family:'Source Sans 3',sans-serif;font-size:14.5px;cursor:pointer;transition:all .2s;color:var(--text-dark)}
+  .option-btn:hover:not(:disabled){border-color:var(--crimson);background:#FFF0F0}
+  .option-btn.correct{background:#E6F7EE;border-color:var(--correct);color:var(--correct);font-weight:600}
+  .option-btn.wrong{background:#FDECEC;border-color:var(--wrong);color:var(--wrong)}
+  .option-btn:disabled{cursor:default}
+  .feedback{font-size:13px;margin-top:8px;padding:8px 12px;border-radius:6px;display:none}
+  .feedback.show{display:block}
+  .feedback.correct-fb{background:#E6F7EE;color:var(--correct)}
+  .feedback.wrong-fb{background:#FDECEC;color:var(--wrong)}
+  .quiz-result{display:none;text-align:center;padding:24px;background:linear-gradient(135deg,#FFF5F5,#FFE8E8);border-radius:10px;margin-top:20px}
+  .quiz-result.show{display:block}
+  .quiz-result .score-big{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--crimson)}
+  .quiz-result p{font-size:15px;color:var(--mid-gray);margin-top:6px}
+  .btn{display:inline-block;background:var(--crimson);color:white;border:none;padding:11px 26px;border-radius:8px;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s;margin-top:16px}
+  .btn:hover{background:var(--deep-red)}
+  .btn-outline{background:transparent;border:2px solid var(--crimson);color:var(--crimson);margin-left:10px}
+  .btn-outline:hover{background:var(--crimson);color:white}
+  .summary-box{background:linear-gradient(135deg,var(--blood-dark),var(--deep-red));color:white;border-radius:12px;padding:24px 28px;margin-bottom:24px}
+  .summary-box h3{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:12px}
+  .summary-box ul{padding-left:20px}
+  .summary-box li{margin-bottom:8px;font-size:14.5px;opacity:.92}
+  footer{text-align:center;padding:24px;color:var(--mid-gray);font-size:13px;border-top:1px solid #EEE3D8}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-badge">Grade 10 · Chapter 6</div>
+  <h1>The Human Circulatory System</h1>
+  <p>Explore the heart, blood vessels, blood components, and transfusion — with interactive quizzes after every topic.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span>4</span><small>Sub-topics</small></div>
+    <div class="hero-stat"><span>40</span><small>MCQ Questions</small></div>
+    <div class="hero-stat"><span>❤</span><small>Learn &amp; Test</small></div>
+  </div>
+</div>
+<div class="nav-wrap">
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('s1',this)">6.1 Heart Structure</button>
+    <button class="nav-tab" onclick="showSection('s2',this)">6.2 Blood Vessels</button>
+    <button class="nav-tab" onclick="showSection('s3',this)">6.3 Blood Components</button>
+    <button class="nav-tab" onclick="showSection('s4',this)">6.4 Blood Transfusion</button>
+  </div>
+</div>
+<div class="main">
+
+<!-- SECTION 1 -->
+<div class="section active" id="s1">
+  <div class="section-header">
+    <div class="section-num">6.1</div>
+    <div><div class="section-title">Structure of the Human Heart</div><div class="section-subtitle">Chambers, valves, and connected vessels</div></div>
+  </div>
+  <div class="info-card">
+    <h3>Overview</h3>
+    <p>The <strong>circulatory system</strong> transports blood throughout the body. It is a <strong>closed system</strong>. The <strong>heart</strong> is the organ that pumps blood into the blood vessels. The heart has <strong>four chambers</strong>:</p>
+    <ul>
+      <li>Upper chambers — called <strong>Atria</strong> (Right Atrium &amp; Left Atrium)</li>
+      <li>Lower chambers — called <strong>Ventricles</strong> (Right Ventricle &amp; Left Ventricle)</li>
+    </ul>
+  </div>
+  <div class="diagram-box">
+    <svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg" style="max-width:520px;width:100%">
+      <ellipse cx="260" cy="240" rx="120" ry="130" fill="#C0182C" opacity="0.08"/>
+      <rect x="150" y="165" width="95" height="90" rx="12" fill="#FFD0D0" stroke="#C0182C" stroke-width="2"/>
+      <rect x="255" y="165" width="95" height="90" rx="12" fill="#D0E8FF" stroke="#1565C0" stroke-width="2"/>
+      <rect x="150" y="270" width="95" height="105" rx="12" fill="#FF9090" stroke="#C0182C" stroke-width="2"/>
+      <rect x="255" y="270" width="95" height="105" rx="12" fill="#90BFFF" stroke="#1565C0" stroke-width="2"/>
+      <line x1="197" y1="255" x2="197" y2="275" stroke="#8B0000" stroke-width="2" stroke-dasharray="4"/>
+      <line x1="302" y1="255" x2="302" y2="275" stroke="#1A3A8B" stroke-width="2" stroke-dasharray="4"/>
+      <text x="197" y="215" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#8B0000">Right</text>
+      <text x="197" y="230" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#8B0000">Atrium</text>
+      <text x="302" y="215" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1A3A8B">Left</text>
+      <text x="302" y="230" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1A3A8B">Atrium</text>
+      <text x="197" y="325" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#8B0000">Right</text>
+      <text x="197" y="340" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#8B0000">Ventricle</text>
+      <text x="302" y="325" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1A3A8B">Left</text>
+      <text x="302" y="340" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1A3A8B">Ventricle</text>
+      <text x="197" y="268" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">Tricuspid ▼</text>
+      <text x="302" y="268" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555">Bicuspid ▼</text>
+      <rect x="162" y="100" width="22" height="60" rx="5" fill="#3A7BD5"/>
+      <text x="173" y="93" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#1A3A8B">SVC</text>
+      <rect x="196" y="100" width="22" height="60" rx="5" fill="#C0182C"/>
+      <text x="207" y="88" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#8B0000">Pulm.</text>
+      <text x="207" y="98" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#8B0000">Art.</text>
+      <rect x="282" y="100" width="22" height="60" rx="5" fill="#3A7BD5"/>
+      <text x="293" y="88" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1A3A8B">Pulm.</text>
+      <text x="293" y="98" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1A3A8B">Veins</text>
+      <rect x="316" y="100" width="22" height="60" rx="5" fill="#C0182C"/>
+      <text x="327" y="93" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#8B0000">Aorta</text>
+      <rect x="162" y="375" width="22" height="30" rx="5" fill="#3A7BD5"/>
+      <text x="173" y="415" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#1A3A8B">IVC</text>
+      <rect x="16" y="355" width="13" height="13" rx="3" fill="#FFD0D0" stroke="#C0182C" stroke-width="1.5"/>
+      <text x="35" y="366" font-size="11" font-family="sans-serif" fill="#555">Right side (deoxygenated)</text>
+      <rect x="16" y="375" width="13" height="13" rx="3" fill="#D0E8FF" stroke="#1565C0" stroke-width="1.5"/>
+      <text x="35" y="386" font-size="11" font-family="sans-serif" fill="#555">Left side (oxygenated)</text>
+    </svg>
+    <p>Figure 6.2 — Simplified diagram of the human heart showing four chambers and major vessels</p>
+  </div>
+  <div class="two-col">
+    <div class="mini-card">
+      <h4>🔴 Valves between Chambers</h4>
+      <ul>
+        <li><strong>Bicuspid (Mitral)</strong> — left atrium &amp; left ventricle</li>
+        <li><strong>Tricuspid</strong> — right atrium &amp; right ventricle</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>🔴 Semi-Lunar Valves</h4>
+      <ul>
+        <li><strong>Aortic semi-lunar</strong> — at start of aorta</li>
+        <li><strong>Pulmonary semi-lunar</strong> — at start of pulmonary artery</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>🔴 Main Arteries</h4>
+      <ul>
+        <li><strong>Aorta</strong> — from left ventricle</li>
+        <li><strong>Pulmonary artery</strong> — from right ventricle</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>🔴 Main Veins</h4>
+      <ul>
+        <li><strong>Superior &amp; Inferior Vena Cava</strong> → right atrium</li>
+        <li><strong>Pulmonary veins</strong> → left atrium</li>
+      </ul>
+    </div>
+  </div>
+  <div class="key-fact">Blood flow path: <strong>Right atrium → Right ventricle → Lungs → Left atrium → Left ventricle → Body</strong></div>
+  <div class="quiz-header">
+    <h3>Quiz — 6.1 Heart Structure</h3>
+    <span class="quiz-score-badge" id="score1">Score: 0 / 10</span>
+  </div>
+  <div class="quiz-container" id="quiz1"></div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num">6.2</div>
+    <div><div class="section-title">Arteries, Veins and Capillaries</div><div class="section-subtitle">Blood vessel types, structures, and functions</div></div>
+  </div>
+  <div class="info-card">
+    <h3>Types of Blood Vessels</h3>
+    <p><strong>Arteries</strong> — carry blood <em>away</em> from the heart.<br>
+    <strong>Veins</strong> — carry blood <em>towards</em> the heart.<br>
+    <strong>Capillaries</strong> — microscopic vessels within organs enabling exchange of nutrients and waste.</p>
+  </div>
+  <table class="data-table">
+    <tr><th>Feature</th><th>Arteries</th><th>Veins</th><th>Capillaries</th></tr>
+    <tr><td>Direction of flow</td><td>Away from heart</td><td>Towards heart</td><td>Between arterioles &amp; venules</td></tr>
+    <tr><td>Wall thickness</td><td>Thick &amp; elastic</td><td>Thin &amp; less elastic</td><td>Single cell layer</td></tr>
+    <tr><td>Blood pressure</td><td>High</td><td>Low</td><td>Very low</td></tr>
+    <tr><td>Valves</td><td>Semi-lunar at origin</td><td>Present (prevent backflow)</td><td>None</td></tr>
+    <tr><td>Examples</td><td>Aorta, Pulmonary artery</td><td>Vena cava, Pulmonary veins</td><td>Organ capillary beds</td></tr>
+  </table>
+  <div class="two-col">
+    <div class="mini-card">
+      <h4>Arteries — Key Points</h4>
+      <ul>
+        <li>Thick &amp; elastic walls withstand high pressure</li>
+        <li>Pulmonary artery → blood to lungs</li>
+        <li>Aorta → blood to all other organs</li>
+        <li>Arteries → arterioles → capillaries</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>Veins — Key Points</h4>
+      <ul>
+        <li>Thin, less elastic (low pressure)</li>
+        <li>Valves open <strong>towards the heart</strong></li>
+        <li>Capillaries → venules → veins</li>
+        <li>Superior &amp; Inferior Vena Cava → right atrium</li>
+      </ul>
+    </div>
+  </div>
+  <div class="info-card">
+    <h3>Capillaries — Exchange Vessels</h3>
+    <p>Capillary walls consist of a <strong>single cell layer</strong>. Nutrients and gases in blood diffuse into cells; waste matter from cells diffuses back into blood capillaries.</p>
+  </div>
+  <div class="key-fact">Pulmonary veins start from the lungs and carry oxygenated blood to the <strong>left atrium</strong>. This is the only vein in the body carrying oxygenated blood.</div>
+  <div class="quiz-header">
+    <h3>Quiz — 6.2 Blood Vessels</h3>
+    <span class="quiz-score-badge" id="score2">Score: 0 / 10</span>
+  </div>
+  <div class="quiz-container" id="quiz2"></div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num">6.3</div>
+    <div><div class="section-title">Components of Blood</div><div class="section-subtitle">Red cells, white cells, platelets and plasma</div></div>
+  </div>
+  <div class="info-card">
+    <h3>What is Blood?</h3>
+    <p>Blood is a <strong>fluid connective tissue</strong> that circulates throughout the body. It has four main components: Red Blood Cells, White Blood Cells, Platelets, and Plasma.</p>
+  </div>
+  <div class="two-col">
+    <div class="mini-card">
+      <h4>🔴 Red Blood Cells (Erythrocytes)</h4>
+      <ul>
+        <li>Contain <strong>haemoglobin</strong> — carries O₂ from lungs to cells</li>
+        <li>Give blood its red colour</li>
+        <li>Biconcave disc shape — no nucleus</li>
+        <li>Produced in red bone marrow</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>⚪ White Blood Cells (Leukocytes)</h4>
+      <ul>
+        <li>Destroy pathogens &amp; produce antibodies</li>
+        <li>Types: Neutrophils, Eosinophils, Basophils, Lymphocytes, Monocytes</li>
+        <li>Have a nucleus; larger than RBCs</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>🟡 Platelets (Thrombocytes)</h4>
+      <ul>
+        <li>Initiate <strong>blood clotting (coagulation)</strong></li>
+        <li>Break down at damaged vessels → clot forms to stop bleeding</li>
+        <li>Rapid fall in platelets seen in dengue fever</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h4>🟠 Plasma</h4>
+      <ul>
+        <li>Liquid component of blood</li>
+        <li>Transports: nutrients, hormones, proteins, enzymes, gases, waste</li>
+        <li>Carries excretory products to excretory organs</li>
+      </ul>
+    </div>
+  </div>
+  <div class="summary-box">
+    <h3>Functions of Blood — Summary</h3>
+    <ul>
+      <li><strong>Transportation</strong> — oxygen, nutrients, hormones, and waste</li>
+      <li><strong>Protection</strong> — WBCs fight infection; antibodies destroy pathogens</li>
+      <li><strong>Clotting</strong> — platelets prevent excessive blood loss</li>
+      <li>Plasma transports dissolved substances throughout the body</li>
+    </ul>
+  </div>
+  <div class="quiz-header">
+    <h3>Quiz — 6.3 Blood Components</h3>
+    <span class="quiz-score-badge" id="score3">Score: 0 / 10</span>
+  </div>
+  <div class="quiz-container" id="quiz3"></div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num">6.4</div>
+    <div><div class="section-title">Blood Transfusion</div><div class="section-subtitle">Blood groups, Rhesus factor, agglutination and clotting</div></div>
+  </div>
+  <div class="info-card">
+    <h3>Blood Transfusion</h3>
+    <p>Transfer of blood from one individual to another is called <strong>blood transfusion</strong>. The giver is the <strong>donor</strong>; the receiver is the <strong>recipient</strong>. Both <strong>blood group</strong> AND <strong>Rhesus (Rh) factor</strong> must be compatible for a safe transfusion.</p>
+  </div>
+  <div class="info-card">
+    <h3>ABO Blood Group Compatibility</h3>
+    <p>There are <strong>four blood groups</strong>: A, B, AB, and O — determined by protein components on blood cells.</p>
+  </div>
+  <table class="data-table">
+    <tr><th>Donor ↓ \ Recipient →</th><th>A</th><th>B</th><th>AB</th><th>O</th></tr>
+    <tr><td><strong>A</strong></td><td>✅</td><td>❌</td><td>✅</td><td>❌</td></tr>
+    <tr><td><strong>B</strong></td><td>❌</td><td>✅</td><td>✅</td><td>❌</td></tr>
+    <tr><td><strong>AB</strong></td><td>❌</td><td>❌</td><td>✅</td><td>❌</td></tr>
+    <tr><td><strong>O</strong></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+  </table>
+  <div class="two-col">
+    <div class="mini-card">
+      <h4>🌐 Universal Donor</h4>
+      <p><strong>Blood Group O</strong> — can donate to all groups (A, B, AB, O).</p>
+    </div>
+    <div class="mini-card">
+      <h4>🌐 Universal Recipient</h4>
+      <p><strong>Blood Group AB</strong> — can receive from all groups (A, B, AB, O).</p>
+    </div>
+  </div>
+  <div class="info-card">
+    <h3>Rhesus (Rh) Factor</h3>
+    <p>Blood is also classified as <strong>Rh+ (positive)</strong> or <strong>Rh− (negative)</strong>. Both blood group and Rh factor must be compatible. Blood groups are expressed as A+, B−, O+, AB−, etc.</p>
+  </div>
+  <div class="info-card">
+    <h3>Blood Agglutination vs. Coagulation</h3>
+    <p><strong>Agglutination</strong> — clumping of transfused blood in recipient's body when blood groups are incompatible.<br>
+    <strong>Coagulation (clotting)</strong> — normal body process where platelets at an injury site trigger clot formation to stop bleeding. These are two different mechanisms.</p>
+  </div>
+  <div class="key-fact">Blood group O is the <strong>universal donor</strong>; Blood group AB is the <strong>universal recipient</strong>. Remember: both ABO group and Rh factor must be matched!</div>
+  <div class="quiz-header">
+    <h3>Quiz — 6.4 Blood Transfusion</h3>
+    <span class="quiz-score-badge" id="score4">Score: 0 / 10</span>
+  </div>
+  <div class="quiz-container" id="quiz4"></div>
+</div>
+
+</div>
+<footer>
+  <strong>Nimna Malalasooriya (B.Sc.)</strong> &nbsp;·&nbsp; Science Educator &nbsp;·&nbsp; K/Sarasaviuyana Maha Vidyalaya, Peradeniya<br>
+  Grade 10 Science — Chapter 6: The Human Circulatory System
+</footer>
+
+<script>
+const quizData = {
+  quiz1:[
+    {q:"What type of system is the human circulatory system?",opts:["Open system","Closed system","Semi-open system","Lymphatic system"],ans:1,exp:"The circulatory system is a closed system — blood stays within the blood vessels at all times."},
+    {q:"How many chambers does the human heart have?",opts:["Two","Three","Four","Six"],ans:2,exp:"The heart has four chambers: two upper atria and two lower ventricles."},
+    {q:"What are the upper chambers of the heart called?",opts:["Ventricles","Valves","Atria","Aorta"],ans:2,exp:"The upper chambers are called atria (singular: atrium). The lower chambers are ventricles."},
+    {q:"Which valve is found between the LEFT atrium and LEFT ventricle?",opts:["Tricuspid valve","Aortic semi-lunar valve","Pulmonary semi-lunar valve","Bicuspid (Mitral) valve"],ans:3,exp:"The bicuspid valve, also called the mitral valve, is between the left atrium and left ventricle."},
+    {q:"Which valve is found between the RIGHT atrium and RIGHT ventricle?",opts:["Bicuspid valve","Tricuspid valve","Semi-lunar valve","Mitral valve"],ans:1,exp:"The tricuspid valve separates the right atrium from the right ventricle."},
+    {q:"From which chamber does the Aorta originate?",opts:["Right atrium","Left atrium","Right ventricle","Left ventricle"],ans:3,exp:"The aorta starts from the left ventricle and carries oxygenated blood to the rest of the body."},
+    {q:"The Pulmonary Artery starts from which chamber?",opts:["Left ventricle","Left atrium","Right ventricle","Right atrium"],ans:2,exp:"The pulmonary artery starts from the right ventricle and carries deoxygenated blood to the lungs."},
+    {q:"Which blood vessels open into the left atrium?",opts:["Superior & Inferior Vena Cava","Pulmonary arteries","Pulmonary veins","Coronary veins"],ans:2,exp:"Left and right pulmonary veins carry oxygenated blood from the lungs and empty into the left atrium."},
+    {q:"Semi-lunar valves are located at the:",opts:["End of major veins","Junction of atria and ventricles","Starting points of the main arteries","Middle of capillaries"],ans:2,exp:"Semi-lunar valves are at the starting points of the aorta (aortic) and pulmonary artery (pulmonary)."},
+    {q:"Which vessel carries blood from organs ABOVE the heart to the right atrium?",opts:["Inferior vena cava","Aorta","Pulmonary vein","Superior vena cava"],ans:3,exp:"The superior vena cava collects blood from organs above the heart and empties into the right atrium."}
+  ],
+  quiz2:[
+    {q:"Blood vessels that carry blood AWAY from the heart are called:",opts:["Veins","Capillaries","Arteries","Venules"],ans:2,exp:"Arteries carry blood away from the heart. Veins carry blood towards the heart."},
+    {q:"Why are artery walls thick and elastic?",opts:["They carry deoxygenated blood","They withstand high blood pressure","They have many valves","They are near the skin"],ans:1,exp:"Blood is pumped directly from the heart at high pressure into arteries, so walls must be thick and elastic."},
+    {q:"Capillary walls consist of:",opts:["Multiple muscle layers","Three cell layers","A single cell layer","Elastic fibres only"],ans:2,exp:"Capillary walls are made of just one cell layer, which allows easy diffusion of gases and nutrients."},
+    {q:"Within an organ, arteries divide into:",opts:["Venules first","Capillaries directly","Arterioles, then capillaries","Vena cava"],ans:2,exp:"Arteries → arterioles → capillaries within an organ."},
+    {q:"Valves in veins open TOWARDS the heart to:",opts:["Increase blood speed","Pump blood faster","Prevent backflow of blood","Widen the vessel"],ans:2,exp:"Venous valves prevent blood from flowing backward, ensuring one-directional flow toward the heart."},
+    {q:"Pulmonary veins carry blood from the lungs to the:",opts:["Right atrium","Right ventricle","Left atrium","Left ventricle"],ans:2,exp:"Pulmonary veins carry oxygenated blood from the lungs to the left atrium."},
+    {q:"Capillaries join together to form:",opts:["Arterioles","Venules","Main arteries","Aorta"],ans:1,exp:"Capillaries merge to form venules; venules merge to form veins."},
+    {q:"Compared to arteries, blood pressure inside veins is:",opts:["Higher","Equal","Lower","Extremely high"],ans:2,exp:"Veins carry blood at relatively low pressure — this is why their walls are thinner and less elastic."},
+    {q:"The main function performed by capillaries is:",opts:["Pumping blood","Exchange of nutrients, gases, and waste between blood and cells","Preventing backflow","Carrying blood to the lungs"],ans:1,exp:"Capillaries allow diffusion of nutrients and oxygen into cells, and movement of waste and CO₂ into blood."},
+    {q:"Inferior vena cava collects blood from organs:",opts:["Above the heart","In the lungs","Below the heart","In the brain only"],ans:2,exp:"The inferior vena cava collects blood from all organs and tissues below the heart."}
+  ],
+  quiz3:[
+    {q:"Which component of blood carries oxygen from the lungs to body cells?",opts:["White blood cells","Platelets","Plasma","Red blood cells"],ans:3,exp:"Red blood cells contain haemoglobin, which binds to oxygen and transports it to body cells."},
+    {q:"What gives blood its red colour?",opts:["Plasma","Platelets","Haemoglobin in red blood cells","White blood cells"],ans:2,exp:"Haemoglobin, found in red blood cells (erythrocytes), gives blood its red colour."},
+    {q:"White blood cells are also scientifically known as:",opts:["Erythrocytes","Thrombocytes","Leukocytes","Haemocytes"],ans:2,exp:"White blood cells are scientifically called leukocytes."},
+    {q:"Which blood component is involved in blood clotting?",opts:["Red blood cells","Plasma","White blood cells","Platelets"],ans:3,exp:"Platelets (thrombocytes) initiate the blood clotting (coagulation) process at injury sites."},
+    {q:"Plasma mainly functions to:",opts:["Carry oxygen only","Transport dissolved substances throughout the body","Fight pathogens","Produce haemoglobin"],ans:1,exp:"Plasma is the liquid part of blood that transports nutrients, hormones, proteins, enzymes, waste, and gases."},
+    {q:"Which type of white blood cell produces antibodies?",opts:["Neutrophils","Lymphocytes","Basophils","Eosinophils"],ans:1,exp:"Lymphocytes are the WBCs responsible for producing antibodies as part of the immune response."},
+    {q:"Red blood cells are produced in:",opts:["The liver","Yellow bone marrow","Red bone marrow","The spleen"],ans:2,exp:"Red blood cells (erythrocytes) are produced in the red bone marrow."},
+    {q:"A rapid decline in platelet count is associated with:",opts:["High blood pressure","Certain viral infections such as dengue fever","Eating too much salt","Low iron levels"],ans:1,exp:"Dengue fever is a well-known example of a viral infection that causes a rapid fall in platelet count."},
+    {q:"Which of the following is transported by plasma?",opts:["Only oxygen","Only carbon dioxide","Hormones, proteins, enzymes, nutrients, and waste","Only red blood cells"],ans:2,exp:"Plasma transports a wide range of substances: hormones, proteins, enzymes, minerals, vitamins, and gases."},
+    {q:"What is the shape of a mature red blood cell?",opts:["Spherical with nucleus","Biconcave disc without nucleus","Cylindrical with nucleus","Irregular with nucleus"],ans:1,exp:"Mature red blood cells have a biconcave disc shape and no nucleus — this maximises surface area for oxygen exchange."}
+  ],
+  quiz4:[
+    {q:"The transfer of blood from one person to another is called:",opts:["Blood donation only","Blood transfusion","Blood compatibility test","Blood agglutination"],ans:1,exp:"Blood transfusion is the medical process of transferring blood from a donor to a recipient."},
+    {q:"How many ABO blood groups exist in humans?",opts:["Two","Three","Four","Five"],ans:2,exp:"There are four ABO blood groups: A, B, AB, and O."},
+    {q:"Which blood group is called the 'Universal Donor'?",opts:["A","B","AB","O"],ans:3,exp:"Blood group O can donate to all other blood groups (A, B, AB, O) — it is the universal donor."},
+    {q:"Which blood group is called the 'Universal Recipient'?",opts:["A","B","AB","O"],ans:2,exp:"Blood group AB can receive blood from all groups (A, B, AB, O) — it is the universal recipient."},
+    {q:"What is agglutination in blood transfusion?",opts:["Normal clotting at an injury site","Clumping of transfused blood particles in the recipient due to incompatibility","Separation of blood components","Production of new antibodies"],ans:1,exp:"Agglutination is the clumping of donor blood particles in the recipient's body when blood groups are incompatible."},
+    {q:"For a safe blood transfusion, which factors MUST be compatible?",opts:["Only blood group","Only Rhesus factor","Both blood group AND Rhesus factor","Only the age and gender of donor"],ans:2,exp:"Both ABO blood group and Rhesus (Rh) factor compatibility are compulsory for a safe transfusion."},
+    {q:"Blood group O can donate to which recipients?",opts:["Only O recipients","Only A and B recipients","A, B, AB and O recipients","Only AB recipients"],ans:2,exp:"Blood group O is the universal donor — its blood is compatible with all four blood groups."},
+    {q:"The Rhesus (Rh) factor classifies blood as:",opts:["Type I or Type II","Major or Minor","Positive (+) or Negative (−)","Safe or Unsafe"],ans:2,exp:"The Rhesus factor classifies blood as Rh positive (+) or Rh negative (−), e.g. A+, B−, O+, AB−."},
+    {q:"Blood clotting (coagulation) at an injury is initiated by:",opts:["Red blood cells","Plasma","Platelets","White blood cells"],ans:2,exp:"Platelets at damaged blood vessels break down and trigger the chemical formation of a blood clot to stop bleeding."},
+    {q:"How does agglutination DIFFER from blood coagulation?",opts:["They are exactly the same process","Agglutination is from incompatible transfusion; coagulation is normal clotting at injury","Coagulation involves incompatible blood","Agglutination only involves platelets"],ans:1,exp:"Agglutination is a transfusion reaction caused by incompatible blood. Coagulation is the body's normal process to stop bleeding."}
+  ]
+};
+
+const scores={quiz1:0,quiz2:0,quiz3:0,quiz4:0};
+const answered={quiz1:{},quiz2:{},quiz3:{},quiz4:{}};
+
+function buildQuiz(qid){
+  const container=document.getElementById(qid);
+  const data=quizData[qid];
+  let html='';
+  data.forEach((item,i)=>{
+    html+=`<div class="question-block" id="${qid}_q${i}">
+      <div class="question-text"><span class="q-num">Q${i+1}.</span> ${item.q}</div>
+      <div class="options">`;
+    item.opts.forEach((opt,j)=>{
+      html+=`<button class="option-btn" onclick="answer('${qid}',${i},${j})" id="${qid}_q${i}_o${j}">${String.fromCharCode(65+j)}. ${opt}</button>`;
+    });
+    html+=`</div><div class="feedback" id="${qid}_q${i}_fb"></div></div>`;
+  });
+  html+=`<div class="quiz-result" id="${qid}_result">
+    <div class="score-big" id="${qid}_finalscore">0/10</div>
+    <p id="${qid}_msg"></p>
+    <button class="btn" onclick="retryQuiz('${qid}')">Retry Quiz</button>
+  </div>
+  <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+    <button class="btn" onclick="submitQuiz('${qid}')">Submit Quiz</button>
+    <button class="btn btn-outline" onclick="retryQuiz('${qid}')">Reset</button>
+  </div>`;
+  container.innerHTML=html;
+}
+
+function answer(qid,qi,oi){
+  if(answered[qid][qi])return;
+  answered[qid][qi]=true;
+  const data=quizData[qid][qi];
+  const correct=data.ans;
+  const fb=document.getElementById(`${qid}_q${qi}_fb`);
+  data.opts.forEach((_,j)=>{
+    const btn=document.getElementById(`${qid}_q${qi}_o${j}`);
+    btn.disabled=true;
+    if(j===correct)btn.classList.add('correct');
+    else if(j===oi)btn.classList.add('wrong');
+  });
+  if(oi===correct){
+    scores[qid]++;
+    fb.className='feedback show correct-fb';
+    fb.textContent='✅ Correct! '+data.exp;
+  }else{
+    fb.className='feedback show wrong-fb';
+    fb.textContent='❌ Incorrect. '+data.exp;
+  }
+  updateScoreBadge(qid);
+}
+
+function updateScoreBadge(qid){
+  const num=parseInt(qid.replace('quiz',''));
+  document.getElementById(`score${num}`).textContent=`Score: ${scores[qid]} / 10`;
+}
+
+function submitQuiz(qid){
+  quizData[qid].forEach((_,i)=>{
+    if(!answered[qid][i]){
+      answered[qid][i]=true;
+      quizData[qid][i].opts.forEach((_,j)=>{
+        const btn=document.getElementById(`${qid}_q${i}_o${j}`);
+        btn.disabled=true;
+        if(j===quizData[qid][i].ans)btn.classList.add('correct');
+      });
+      const fb=document.getElementById(`${qid}_q${i}_fb`);
+      fb.className='feedback show wrong-fb';
+      fb.textContent='⚠ Not answered. '+quizData[qid][i].exp;
+    }
+  });
+  updateScoreBadge(qid);
+  const s=scores[qid];
+  const result=document.getElementById(`${qid}_result`);
+  document.getElementById(`${qid}_finalscore`).textContent=`${s}/10`;
+  const msgs=['Keep revising! 📚','Getting there! 💪','Good effort! 👍','Well done! 🎉','Excellent! 🏆'];
+  document.getElementById(`${qid}_msg`).textContent=s<=2?msgs[0]:s<=4?msgs[1]:s<=6?msgs[2]:s<=8?msgs[3]:msgs[4];
+  result.classList.add('show');
+  result.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function retryQuiz(qid){
+  scores[qid]=0;
+  answered[qid]={};
+  buildQuiz(qid);
+  updateScoreBadge(qid);
+}
+
+function showSection(id,tab){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  tab.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+['quiz1','quiz2','quiz3','quiz4'].forEach(buildQuiz);
+</script>
+</body>
+</html>
